@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BLUEPRINT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --bone:#e8e4dc;
+    --bone-dim:#a8a49c;
+    --grey-line:#2a2a2a;
+    --rust:#8a3324;
+    --olive:#5c5c4e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:999;
+    opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim);}
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 6vw;
+    mix-blend-mode:difference;
+  }
+  .nav-mark{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;letter-spacing:0.02em;}
+  .nav-links{display:flex;gap:36px;}
+  .nav-links a{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--bone);}
+
+  /* HERO */
+  .hero{
+    height:100vh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;
+    padding:0 6vw 8vw;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.55) 55%, rgba(10,10,10,0.95) 100%),
+      url('https://picsum.photos/1600/1000?grayscale&random=1') center/cover;
+    filter: saturate(0.85) contrast(1.05);
+    border-bottom:1px solid var(--grey-line);
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--bone-dim);margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(3rem,8vw,7rem);
+    line-height:0.95;
+    max-width:14ch;
+    color:var(--bone);
+  }
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--olive);}
+  .hero-sub{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-top:36px;border-top:1px solid rgba(232,228,220,0.15);padding-top:20px;
+  }
+  .hero-sub p{max-width:34ch;font-size:0.95rem;color:var(--bone-dim);font-weight:300;line-height:1.5;}
+  .cta{
+    font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+    border:1px solid var(--bone);padding:14px 28px;white-space:nowrap;
+    transition:all .25s ease;
+  }
+  .cta:hover{background:var(--bone);color:var(--black);}
+
+  /* TIMESTAMP DIVIDER — signature element */
+  .timestamp{
+    display:flex;align-items:center;gap:18px;
+    padding:14px 6vw;border-top:1px solid var(--grey-line);border-bottom:1px solid var(--grey-line);
+  }
+  .timestamp .mono{color:var(--rust);}
+  .timestamp .line{flex:1;height:1px;background:var(--grey-line);}
+
+  section{padding:120px 6vw;}
+
+  /* ORIGIN */
+  .origin{display:grid;grid-template-columns:0.85fr 1fr;gap:80px;align-items:center;}
+  .origin img{width:100%;filter:grayscale(1) contrast(1.1);display:block;}
+  .origin .mono{margin-bottom:18px;}
+  .origin h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:24px;line-height:1.15;}
+  .origin p{color:var(--bone-dim);font-size:1rem;line-height:1.75;max-width:48ch;margin-bottom:16px;}
+  .origin .quote{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:var(--bone);
+    margin-top:28px;padding-left:20px;border-left:2px solid var(--rust);
+  }
+
+  /* ABOUT ME */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:80px;}
+  .about-timeline{display:flex;flex-direction:column;border-top:1px solid var(--grey-line);}
+  .tl-item{display:flex;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--grey-line);}
+  .tl-item img{width:72px;height:72px;object-fit:cover;flex-shrink:0;filter:grayscale(1) contrast(1.1);}
+  .tl-content{display:flex;flex-direction:column;gap:6px;}
+  .tl-item .mono{color:var(--rust);}
+  .tl-item p{color:var(--bone-dim);font-size:0.92rem;line-height:1.6;margin:0;}
+  .about-text .mono{margin-bottom:18px;display:block;}
+  .about-text h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:24px;line-height:1.15;}
+  .about-text p{color:var(--bone-dim);font-size:1rem;line-height:1.75;max-width:46ch;margin-bottom:14px;}
+
+  /* PROGRAM PILLARS */
+  .program-head{max-width:60ch;margin-bottom:64px;}
+  .program-head h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-top:16px;}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--grey-line);}
+  .pillar{padding:36px 24px 36px 0;border-right:1px solid var(--grey-line);}
+  .pillar:last-child{border-right:none;}
+  .pillar .mono{color:var(--rust);margin-bottom:20px;display:block;}
+  .pillar h3{font-size:1.15rem;font-weight:500;margin-bottom:12px;}
+  .pillar p{font-size:0.88rem;color:var(--bone-dim);line-height:1.6;}
+
+  /* RESULTS STRIP */
+  .results{padding:0;}
+  .results-head{padding:120px 6vw 48px;}
+  .results-head h2{font-size:clamp(1.8rem,3vw,2.6rem);}
+  .strip{display:flex;overflow-x:auto;gap:1px;background:var(--grey-line);scrollbar-width:none;}
+  .strip::-webkit-scrollbar{display:none;}
+  .strip-item{
+    min-width:320px;height:420px;position:relative;flex-shrink:0;
+    background:var(--black);
+  }
+  .strip-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);opacity:0.9;}
+  .strip-item .label{
+    position:absolute;bottom:0;left:0;right:0;padding:18px 20px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+  }
+  .strip-item .label .mono{color:var(--bone);}
+
+  /* GALLERY */
+  .gallery-head{margin-bottom:40px;display:flex;justify-content:space-between;align-items:baseline;}
+  .gallery-head h2{font-size:clamp(1.8rem,3vw,2.6rem);}
+  .gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:6px;}
+  .gallery img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+  .gallery .g1{grid-row:1/3;}
+
+  /* CONTACT / CLOSE */
+  .contact{
+    text-align:center;padding:160px 6vw;border-top:1px solid var(--grey-line);
+  }
+  .contact .mono{margin-bottom:24px;}
+  .contact h2{font-size:clamp(2.4rem,6vw,5rem);line-height:1;max-width:16ch;margin:0 auto 40px;}
+  .contact-sub{color:var(--bone-dim);max-width:40ch;margin:0 auto 48px;font-size:1rem;line-height:1.6;}
+  .contact-form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+  .form-row{display:flex;gap:14px;}
+  .contact-form input,.contact-form textarea{
+    flex:1;background:transparent;border:1px solid var(--grey-line);color:var(--bone);
+    padding:16px;font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:300;resize:none;
+  }
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--bone-dim);}
+  .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--bone);}
+  .contact-cta{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+    border:1px solid var(--bone);padding:18px 40px;transition:all .25s ease;background:transparent;color:var(--bone);
+    cursor:pointer;margin-top:8px;
+  }
+  .contact-cta:hover{background:var(--rust);border-color:var(--rust);}
+  .form-status{margin-top:8px;min-height:16px;color:var(--rust);}
+  @media(max-width:700px){.form-row{flex-direction:column;}}
+
+  footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 6vw;border-top:1px solid var(--grey-line);
+  }
+  footer .mono{color:var(--bone-dim);}
+  .socials{display:flex;gap:24px;}
+
+  @media(max-width:900px){
+    .origin{grid-template-columns:1fr;gap:40px;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .tl-item img{width:56px;height:56px;}
+    .pillars{grid-template-columns:1fr 1fr;}
+    .pillar{border-bottom:1px solid var(--grey-line);}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px;}
+    .gallery .g1{grid-row:auto;grid-column:1/3;}
+    .nav-links{display:none;}
+    section{padding:80px 6vw;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-mark">THE BLUEPRINT</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#program">Program</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding-top:0;margin-top:0;">
+  <div class="hero-eyebrow">Austin, TX — Online Coaching</div>
+  <h1>the best<br>is still <em>coming.</em></h1>
+  <div class="hero-sub">
+    <p>Natural bodybuilding coaching built on discipline, not shortcuts. You bring the work. This is the blueprint.</p>
+    <a href="#contact" class="cta">Start Your Blueprint →</a>
+  </div>
+</section>
+
+<div class="timestamp">
+  <span class="mono">00:00:01 — origin</span>
+  <span class="line"></span>
+</div>
+
+<section class="origin" id="about">
+  <img src="https://picsum.photos/700/900?grayscale&random=2" alt="portrait">
+  <div>
+    <span class="mono">Who I Am</span>
+    <h2>Built from the ground up, one rep at a time.</h2>
+    <p>I didn't start here. I started somewhere much harder — and training became the one place I could rebuild myself, decision by decision.</p>
+    <p>Now I coach the way I wish someone had coached me: honest, structured, and unwilling to let you settle for almost.</p>
+    <p class="quote">"You're not where you want to be right now — but one day you will be."</p>
+  </div>
+</section>
+
+<div class="timestamp">
+  <span class="mono">00:00:02 — about me</span>
+  <span class="line"></span>
+</div>
+
+<section class="about-me">
+  <div class="about-grid">
+    <div class="about-timeline">
+      <div class="tl-item">
+        <img src="https://picsum.photos/160/160?grayscale&random=12" alt="first rep">
+        <div class="tl-content">
+          <span class="mono">01 — first rep</span>
+          <p>Walked into a gym with no plan, just a reason to be there.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <img src="https://picsum.photos/160/160?grayscale&random=13" alt="the shift">
+        <div class="tl-content">
+          <span class="mono">02 — the shift</span>
+          <p>Training stopped being a hobby and became the structure I built everything else around.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <img src="https://picsum.photos/160/160?grayscale&random=14" alt="competing">
+        <div class="tl-content">
+          <span class="mono">03 — competing</span>
+          <p>Stepped on stage natural — no shortcuts, just the work showing.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <img src="https://picsum.photos/160/160?grayscale&random=15" alt="now">
+        <div class="tl-content">
+          <span class="mono">04 — now</span>
+          <p>Coaching others through the same process, one blueprint at a time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="mono">The Short Version</span>
+      <h2>Natural bodybuilder. Coach. Still building.</h2>
+      <p>I didn't end up here by accident. Before the gym, there was a version of me I had to leave behind — no dramatics, just work. Training gave me somewhere to put it.</p>
+      <p>Everything since has been built forward, not looked back on. This isn't a persona — it's the actual process, in real time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="timestamp">
+  <span class="mono">00:00:03 — the program</span>
+  <span class="line"></span>
+</div>
+
+<section id="program">
+  <div class="program-head">
+    <span class="mono">Coaching Pillars</span>
+    <h2>Four parts. One system.</h2>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="mono">01</span>
+      <h3>Training</h3>
+      <p>Custom programming built around your stage, your recovery, your life.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">02</span>
+      <h3>Nutrition</h3>
+      <p>Lean bulk or cut protocols with zero guesswork and full accountability.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">03</span>
+      <h3>Mindset</h3>
+      <p>Weekly check-ins that keep you honest when motivation runs out.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">04</span>
+      <h3>Lifestyle & Balance</h3>
+      <p>This isn't just the gym. Real coaching accounts for the life happening around it.</p>
+    </div>
+  </div>
+</section>
+
+<div class="timestamp">
+  <span class="mono">00:00:04 — the full picture</span>
+  <span class="line"></span>
+</div>
+
+<section>
+  <div class="gallery-head">
+    <h2>The Full Picture</h2>
+    <span class="mono">@yourhandle</span>
+  </div>
+  <div class="gallery">
+    <img class="g1" src="https://picsum.photos/700/900?grayscale&random=7">
+    <img src="https://picsum.photos/500/450?grayscale&random=8">
+    <img src="https://picsum.photos/500/450?grayscale&random=9">
+    <img src="https://picsum.photos/500/450?grayscale&random=10">
+    <img src="https://picsum.photos/500/450?grayscale&random=11">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="mono">00:00:05 — ready?</span>
+  <h2>Ready to build yours?</h2>
+  <p class="contact-sub">Tell me where you're at. I'll tell you what it takes to get where you're going.</p>
+  <form class="contact-form" id="blueprint-form">
+    <div class="form-row">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+    </div>
+    <textarea name="message" placeholder="What are you training for?" rows="3" required></textarea>
+    <button type="submit" class="contact-cta">Apply for Coaching</button>
+    <div class="form-status mono"></div>
+  </form>
+</section>
+
+<footer>
+  <span class="mono">Austin, TX</span>
+  <div class="socials">
+    <a href="#" class="mono">Instagram</a>
+    <a href="#" class="mono">TikTok</a>
+  </div>
+  <span class="mono">© The Blueprint</span>
+</footer>
+
+<script>
+  // 1. Go to formspree.io, sign up free, create a form.
+  // 2. Copy the endpoint they give you (looks like https://formspree.io/f/xxxxxxxx)
+  // 3. Paste it in place of YOUR_FORM_ID below.
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+  const form = document.getElementById('blueprint-form');
+  const status = form.querySelector('.form-status');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    status.style.color = 'var(--bone-dim)';
+    status.textContent = 'Sending...';
+
+    try{
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+
+      if(res.ok){
+        status.style.color = 'var(--rust)';
+        status.textContent = "Sent. I'll be in touch.";
+        form.reset();
+      } else {
+        status.style.color = 'var(--rust)';
+        status.textContent = "Something went wrong — try again.";
+      }
+    } catch(err){
+      status.style.color = 'var(--rust)';
+      status.textContent = "Something went wrong — try again.";
+    }
+  });
+</script>
+</body>
+</html>
